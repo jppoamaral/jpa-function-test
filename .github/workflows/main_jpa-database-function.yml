@@ -35,6 +35,7 @@ jobs:
           source venv/bin/activate
 
       - name: Install dependencies
+        working-directory: .
         run: pip install -r requirements.txt
 
       # Optional: Add step to run tests here
@@ -72,4 +73,5 @@ jobs:
           app-name: 'jpa-database-function'
           slot-name: 'Production'
           package: ${{ env.AZURE_FUNCTIONAPP_PACKAGE_PATH }}
+
           publish-profile: ${{ secrets.AZUREAPPSERVICE_PUBLISHPROFILE_BC0DE86CD56842F38439C7E0BB70FEE3 }}
